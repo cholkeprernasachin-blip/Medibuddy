@@ -1,0 +1,125 @@
+{% extends 'main.html' %}
+{% block content %}
+<div class="medium">
+  <header class="page-head">
+    <h1>Kidney Disease Predictor</h1>
+    <p>Fill in every field, then select Predict.</p>
+  </header>
+  <div class="card">
+    <form action="{{ url_for('predictPage') }}" method="POST">
+      <fieldset>
+        <legend>Patient and urine tests</legend>
+        <div class="fields">
+        <div class="field">
+          <label for="age">Age (in years)</label>
+          <input type="text" inputmode="decimal" id="age" name="age">
+        </div>
+        <div class="field">
+          <label for="blood_pressure">Blood Pressure (in mm/Hg)</label>
+          <input type="text" inputmode="decimal" id="blood_pressure" name="blood_pressure">
+        </div>
+        <div class="field">
+          <label for="specific_gravity">Specific Gravity</label>
+          <input type="text" inputmode="decimal" id="specific_gravity" name="specific_gravity">
+        </div>
+        <div class="field">
+          <label for="albumin">Albumin (0, 1, 2, 3, 4, 5)</label>
+          <input type="text" inputmode="decimal" id="albumin" name="albumin">
+        </div>
+        <div class="field">
+          <label for="sugar">Sugar (0, 1, 2, 3, 4, 5)</label>
+          <input type="text" inputmode="decimal" id="sugar" name="sugar">
+        </div>
+        <div class="field">
+          <label for="red_blood_cells">Red Blood Cells (0: Abnormal; 1: Normal)</label>
+          <input type="text" inputmode="decimal" id="red_blood_cells" name="red_blood_cells">
+        </div>
+        <div class="field">
+          <label for="pus_cell">Pus Cell (0: Abnormal; 1: Normal)</label>
+          <input type="text" inputmode="decimal" id="pus_cell" name="pus_cell">
+        </div>
+        <div class="field">
+          <label for="pus_cell_clumps">Pus Cell Clumps (0: Not Present; 1: Present)</label>
+          <input type="text" inputmode="decimal" id="pus_cell_clumps" name="pus_cell_clumps">
+        </div>
+        <div class="field">
+          <label for="bacteria">Bacteria (0: Not Present; 1: Present)</label>
+          <input type="text" inputmode="decimal" id="bacteria" name="bacteria">
+        </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Blood tests</legend>
+        <div class="fields">
+        <div class="field">
+          <label for="blood_glucose_random">Blood Glucose Random (in mgs/dl)</label>
+          <input type="text" inputmode="decimal" id="blood_glucose_random" name="blood_glucose_random">
+        </div>
+        <div class="field">
+          <label for="blood_urea">Blood Urea (in mgs/dl)</label>
+          <input type="text" inputmode="decimal" id="blood_urea" name="blood_urea">
+        </div>
+        <div class="field">
+          <label for="serum_creatinine">Serum Creatinine (in mgs/dl)</label>
+          <input type="text" inputmode="decimal" id="serum_creatinine" name="serum_creatinine">
+        </div>
+        <div class="field">
+          <label for="sodium">Sodium (in mEq/L)</label>
+          <input type="text" inputmode="decimal" id="sodium" name="sodium">
+        </div>
+        <div class="field">
+          <label for="potassium">Potassium (in mEq/L)</label>
+          <input type="text" inputmode="decimal" id="potassium" name="potassium">
+        </div>
+        <div class="field">
+          <label for="haemoglobin">Haemoglobin (in gms)</label>
+          <input type="text" inputmode="decimal" id="haemoglobin" name="haemoglobin">
+        </div>
+        <div class="field">
+          <label for="packed_cell_volume">Packed Cell Volume</label>
+          <input type="text" inputmode="decimal" id="packed_cell_volume" name="packed_cell_volume">
+        </div>
+        <div class="field">
+          <label for="white_blood_cell_count">White Blood Cell Count (in cells/cumm)</label>
+          <input type="text" inputmode="decimal" id="white_blood_cell_count" name="white_blood_cell_count">
+        </div>
+        <div class="field">
+          <label for="red_blood_cell_count">Red Blood Cell Count (in millions/cmm)</label>
+          <input type="text" inputmode="decimal" id="red_blood_cell_count" name="red_blood_cell_count">
+        </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Medical history</legend>
+        <div class="fields">
+        <div class="field">
+          <label for="hypertension">Hypertension (0: No; 1: Yes)</label>
+          <input type="text" inputmode="decimal" id="hypertension" name="hypertension">
+        </div>
+        <div class="field">
+          <label for="diabetes_mellitus">Diabetes Mellitus (0: No; 1: Yes)</label>
+          <input type="text" inputmode="decimal" id="diabetes_mellitus" name="diabetes_mellitus">
+        </div>
+        <div class="field">
+          <label for="coronary_artery_disease">Coronary Artery Disease (0: No; 1: Yes)</label>
+          <input type="text" inputmode="decimal" id="coronary_artery_disease" name="coronary_artery_disease">
+        </div>
+        <div class="field">
+          <label for="appetite">Appetite (0: Good; 1: Poor)</label>
+          <input type="text" inputmode="decimal" id="appetite" name="appetite">
+        </div>
+        <div class="field">
+          <label for="peda_edema">Pedal Edema (0: No; 1: Yes)</label>
+          <input type="text" inputmode="decimal" id="peda_edema" name="peda_edema">
+        </div>
+        <div class="field">
+          <label for="aanemia">Anemia (0: No; 1: Yes)</label>
+          <input type="text" inputmode="decimal" id="aanemia" name="aanemia">
+        </div>
+        </div>
+      </fieldset>
+      <button type="submit" class="btn btn-block">Predict</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

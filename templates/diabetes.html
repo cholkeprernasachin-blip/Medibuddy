@@ -1,0 +1,51 @@
+{% extends 'main.html' %}
+{% block content %}
+<div class="medium">
+  <header class="page-head">
+    <h1>Diabetes Predictor</h1>
+    <p>Fill in every field, then select Predict.</p>
+  </header>
+  <div class="card">
+    <form action="{{ url_for('predictPage') }}" method="POST">
+      <fieldset>
+        <legend>Patient measurements</legend>
+        <div class="fields">
+        <div class="field">
+          <label for="Pregnancies">No. of Pregnancies</label>
+          <input type="text" inputmode="decimal" id="Pregnancies" name="Pregnancies">
+        </div>
+        <div class="field">
+          <label for="Glucose">Glucose</label>
+          <input type="text" inputmode="decimal" id="Glucose" name="Glucose">
+        </div>
+        <div class="field">
+          <label for="BloodPressure">Blood Pressure (in mmHg)</label>
+          <input type="text" inputmode="decimal" id="BloodPressure" name="BloodPressure">
+        </div>
+        <div class="field">
+          <label for="SkinThickness">Skin Thickness (in mm)</label>
+          <input type="text" inputmode="decimal" id="SkinThickness" name="SkinThickness">
+        </div>
+        <div class="field">
+          <label for="Insulin">Insulin (in µU/ml)</label>
+          <input type="text" inputmode="decimal" id="Insulin" name="Insulin">
+        </div>
+        <div class="field">
+          <label for="BMI">BMI</label>
+          <input type="text" inputmode="decimal" id="BMI" name="BMI">
+        </div>
+        <div class="field">
+          <label for="DiabetesPedigreeFunction">Diabetes Pedigree Function</label>
+          <input type="text" inputmode="decimal" id="DiabetesPedigreeFunction" name="DiabetesPedigreeFunction">
+        </div>
+        <div class="field">
+          <label for="Age">Age (in years)</label>
+          <input type="text" inputmode="decimal" id="Age" name="Age">
+        </div>
+        </div>
+      </fieldset>
+      <button type="submit" class="btn btn-block">Predict</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

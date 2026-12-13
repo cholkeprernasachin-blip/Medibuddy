@@ -1,0 +1,78 @@
+<style>
+  .report{margin-top:0}
+  .report h2{font-size:20px;margin:0}
+  .report .muted{color:var(--muted);font-size:13px;margin:2px 0 16px}
+  .report table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:16px}
+  .report th,.report td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .report th{font-weight:600;color:#33495E;width:65%}
+  .report .outcome{font-size:18px;font-weight:700;padding:12px 16px;border-radius:10px;margin-bottom:16px}
+  .report .outcome.positive{background:#FFF7ED;border:1px solid #FDBA74}
+  .report .outcome.negative{background:#ECFDF5;border:1px solid #6EE7B7}
+  .report .note{font-size:13px;border-left:4px solid #F59E0B;padding:8px 12px;margin:0}
+  .report-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 18px}
+  .report-tools input{flex:1;min-width:200px;padding:11px 13px;font:inherit;border:1px solid #CBD8E1;border-radius:10px}
+  @media print{
+    .nav,footer,.report-tools,.result{display:none !important}
+    body{background:#fff;min-height:0}
+    main{padding:0}
+    .narrow{max-width:none}
+    .report{border:0;box-shadow:none;padding:0}
+    .report tr{break-inside:avoid}
+    .report th,.report td{padding:4px 8px}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+
+{% set field_labels = {"diabetes": {"Pregnancies": "No. of Pregnancies", "Glucose": "Glucose", "BloodPressure": "Blood Pressure (in mmHg)", "SkinThickness": "Skin Thickness (in mm)", "Insulin": "Insulin (in µU/ml)", "BMI": "BMI", "DiabetesPedigreeFunction": "Diabetes Pedigree Function", "Age": "Age (in years)"}, "breast_cancer": {"texture_mean": "Texture Mean", "smoothness_mean": "Smoothness Mean", "compactness_mean": "Compactness Mean", "concave points_mean": "Concave Points Mean", "symmetry_mean": "Symmetry Mean", "fractal_dimension_mean": "Fractal Dimension Mean", "texture_se": "Texture Standard Error", "area_se": "Area Standard Error", "smoothness_se": "Smoothness Standard Error", "compactness_se": "Compactness Standard Error", "concavity_se": "Concavity Standard Error", "concave points_se": "Concave Points Standard Error", "symmetry_se": "Symmetry Standard Error", "fractal_dimension_se": "Fractal Dimension Standard Error", "texture_worst": "Texture Worst", "area_worst": "Area Worst", "smoothness_worst": "Smoothness Worst", "compactness_worst": "Compactness Worst", "concavity_worst": "Concavity Worst", "concave points_worst": "Concave Points Worst", "symmetry_worst": "Symmetry Worst", "fractal_dimension_worst": "Fractal Dimension Worst"}, "heart": {"age": "Age (in years)", "sex": "Sex (1 = Male; 0 = Female)", "cp": "Chest Pain Type", "trestbps": "Resting Blood Pressure (in mm Hg)", "chol": "Serum Cholesterol (in mg/dl)", "fbs": "Fasting Blood Sugar > 120 mg/dl (1 = True; 0 = False)", "restecg": "Resting Electrocardiograph Results", "thalach": "Maximum Heart Rate Achieved", "exang": "Exercise Induced Angina (1 = Yes; 0 = No)", "oldpeak": "ST Depression Induced by Exercise Relative to Rest", "slope": "The Slope of the Peak Exercise ST Segment", "ca": "Number of Major Vessels (0-3) Colored by Fluoroscopy", "thal": "Thal: 1 = Normal; 2 = Fixed Defect; 3 = Reversible Defect"}, "kidney": {"age": "Age (in years)", "blood_pressure": "Blood Pressure (in mm/Hg)", "specific_gravity": "Specific Gravity", "albumin": "Albumin (0, 1, 2, 3, 4, 5)", "sugar": "Sugar (0, 1, 2, 3, 4, 5)", "red_blood_cells": "Red Blood Cells (0: Abnormal; 1: Normal)", "pus_cell": "Pus Cell (0: Abnormal; 1: Normal)", "pus_cell_clumps": "Pus Cell Clumps (0: Not Present; 1: Present)", "bacteria": "Bacteria (0: Not Present; 1: Present)", "blood_glucose_random": "Blood Glucose Random (in mgs/dl)", "blood_urea": "Blood Urea (in mgs/dl)", "serum_creatinine": "Serum Creatinine (in mgs/dl)", "sodium": "Sodium (in mEq/L)", "potassium": "Potassium (in mEq/L)", "haemoglobin": "Haemoglobin (in gms)", "packed_cell_volume": "Packed Cell Volume", "white_blood_cell_count": "White Blood Cell Count (in cells/cumm)", "red_blood_cell_count": "Red Blood Cell Count (in millions/cmm)", "hypertension": "Hypertension (0: No; 1: Yes)", "diabetes_mellitus": "Diabetes Mellitus (0: No; 1: Yes)", "coronary_artery_disease": "Coronary Artery Disease (0: No; 1: Yes)", "appetite": "Appetite (0: Good; 1: Poor)", "peda_edema": "Pedal Edema (0: No; 1: Yes)", "aanemia": "Anemia (0: No; 1: Yes)"}, "liver": {"Age": "Age (in years)", "Gender": "Gender (0: Male; 1: Female)", "Total_Bilirubin": "Total Bilirubin (in mg/dL)", "Direct_Bilirubin": "Conjugated Bilirubin (in mg/dL)", "Alkaline_Phosphotase": "Alkaline Phosphatase (in IU/L)", "Alamine_Aminotransferase": "Alamine Aminotransferase (in IU/L)", "Aspartate_Aminotransferase": "Aspartate Aminotransferase (in IU/L)", "Total_Protiens": "Total Proteins (in g/dL)", "Albumin": "Albumin (in g/dL)", "Albumin_and_Globulin_Ratio": "Albumin and Globulin Ratio"}} %}
+{% set tests = {8: ('Diabetes', 'diabetes'), 22: ('Breast Cancer', 'breast_cancer'), 13: ('Heart Disease', 'heart'),
+                24: ('Kidney Disease', 'kidney'), 10: ('Liver Disease', 'liver')} %}
+{% if request.endpoint == 'malariapredictPage' %}
+  {% set test_name, test_key = 'Malaria', None %}
+{% elif request.endpoint == 'pneumoniapredictPage' %}
+  {% set test_name, test_key = 'Pneumonia', None %}
+{% else %}
+  {% set test_name, test_key = tests.get(request.form|length, ('Health', None)) %}
+{% endif %}
+
+<div class="report-tools">
+  <input type="text" id="patient" placeholder="Name for the report (optional)" aria-label="Name for the report"
+         oninput="document.getElementById('report-name').textContent = this.value || 'Not given'">
+  <button type="button" class="btn" onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<section class="card report">
+  <h2>Medibuddy: {{ test_name }} Screening Report</h2>
+  <p class="muted">Generated on <span id="report-date"></span></p>
+
+  <table>
+    <tr><th>Name</th><td id="report-name">Not given</td></tr>
+    <tr><th>Test</th><td>{{ test_name }} prediction</td></tr>
+    {% if request.files.get('image') %}
+    <tr><th>Image file</th><td>{{ request.files['image'].filename }}</td></tr>
+    {% endif %}
+  </table>
+
+  <div class="outcome {{ 'positive' if pred == 1 else 'negative' }}">
+    Model result: {{ 'POSITIVE. The patient might have the disease.' if pred == 1 else 'NEGATIVE. The patient is healthy.' }}
+  </div>
+
+  {% if test_key %}
+  <table>
+    <tr><th>Measurement entered</th><th>Value</th></tr>
+    {% for name, value in request.form.items() %}
+    <tr><th>{{ field_labels[test_key].get(name, name) }}</th><td>{{ value }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  {% if test_key in ('diabetes', 'breast_cancer') %}
+  <p class="note"><b>Known limitation:</b> the inputs for this test are not scaled as they were in model training,
+     so this result is unreliable.</p>
+  {% endif %}
+  <p class="note">Educational demonstration only. This is a computer prediction, not a medical report or diagnosis.
+     A result can be wrong. Please consult a qualified doctor.</p>
+</section>
+
+<script>
+  document.getElementById('report-date').textContent = new Date().toLocaleString();
+</script>

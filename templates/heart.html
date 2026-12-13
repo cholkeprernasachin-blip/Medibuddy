@@ -1,0 +1,71 @@
+{% extends 'main.html' %}
+{% block content %}
+<div class="medium">
+  <header class="page-head">
+    <h1>Heart Disease Predictor</h1>
+    <p>Fill in every field, then select Predict.</p>
+  </header>
+  <div class="card">
+    <form action="{{ url_for('predictPage') }}" method="POST">
+      <fieldset>
+        <legend>Clinical details</legend>
+        <div class="fields">
+        <div class="field">
+          <label for="age">Age (in years)</label>
+          <input type="text" inputmode="decimal" id="age" name="age">
+        </div>
+        <div class="field">
+          <label for="sex">Sex (1 = Male; 0 = Female)</label>
+          <input type="text" inputmode="decimal" id="sex" name="sex">
+        </div>
+        <div class="field">
+          <label for="cp">Chest Pain Type</label>
+          <input type="text" inputmode="decimal" id="cp" name="cp">
+        </div>
+        <div class="field">
+          <label for="trestbps">Resting Blood Pressure (in mm Hg)</label>
+          <input type="text" inputmode="decimal" id="trestbps" name="trestbps">
+        </div>
+        <div class="field">
+          <label for="chol">Serum Cholesterol (in mg/dl)</label>
+          <input type="text" inputmode="decimal" id="chol" name="chol">
+        </div>
+        <div class="field">
+          <label for="fbs">Fasting Blood Sugar > 120 mg/dl (1 = True; 0 = False)</label>
+          <input type="text" inputmode="decimal" id="fbs" name="fbs">
+        </div>
+        <div class="field">
+          <label for="restecg">Resting Electrocardiograph Results</label>
+          <input type="text" inputmode="decimal" id="restecg" name="restecg">
+        </div>
+        <div class="field">
+          <label for="thalach">Maximum Heart Rate Achieved</label>
+          <input type="text" inputmode="decimal" id="thalach" name="thalach">
+        </div>
+        <div class="field">
+          <label for="exang">Exercise Induced Angina (1 = Yes; 0 = No)</label>
+          <input type="text" inputmode="decimal" id="exang" name="exang">
+        </div>
+        <div class="field">
+          <label for="oldpeak">ST Depression Induced by Exercise Relative to Rest</label>
+          <input type="text" inputmode="decimal" id="oldpeak" name="oldpeak">
+        </div>
+        <div class="field">
+          <label for="slope">The Slope of the Peak Exercise ST Segment</label>
+          <input type="text" inputmode="decimal" id="slope" name="slope">
+        </div>
+        <div class="field">
+          <label for="ca">Number of Major Vessels (0-3) Colored by Fluoroscopy</label>
+          <input type="text" inputmode="decimal" id="ca" name="ca">
+        </div>
+        <div class="field">
+          <label for="thal">Thal: 1 = Normal; 2 = Fixed Defect; 3 = Reversible Defect</label>
+          <input type="text" inputmode="decimal" id="thal" name="thal">
+        </div>
+        </div>
+      </fieldset>
+      <button type="submit" class="btn btn-block">Predict</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

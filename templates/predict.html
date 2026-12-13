@@ -1,0 +1,18 @@
+{% extends 'main.html' %}
+{% block content %}
+<div class="narrow">
+  {% if pred == 1 %}
+  <div class="card result positive">
+    <div class="result-icon">⚠️</div>
+    <p>POSITIVE. The patient might have the disease.</p>
+  {% else %}
+  <div class="card result negative">
+    <div class="result-icon">✅</div>
+    <p>NEGATIVE. The patient is healthy.</p>
+  {% endif %}
+    <a href="{{ url_for('home') }}" class="btn">Back to Home</a>
+  </div>
+  <br>
+  {% include '_report.html' %}
+</div>
+{% endblock %}

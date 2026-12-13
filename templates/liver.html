@@ -1,0 +1,59 @@
+{% extends 'main.html' %}
+{% block content %}
+<div class="medium">
+  <header class="page-head">
+    <h1>Liver Disease Predictor</h1>
+    <p>Fill in every field, then select Predict.</p>
+  </header>
+  <div class="card">
+    <form action="{{ url_for('predictPage') }}" method="POST">
+      <fieldset>
+        <legend>Liver function details</legend>
+        <div class="fields">
+        <div class="field">
+          <label for="Age">Age (in years)</label>
+          <input type="text" inputmode="decimal" id="Age" name="Age">
+        </div>
+        <div class="field">
+          <label for="Gender">Gender (0: Male; 1: Female)</label>
+          <input type="text" inputmode="decimal" id="Gender" name="Gender">
+        </div>
+        <div class="field">
+          <label for="Total_Bilirubin">Total Bilirubin (in mg/dL)</label>
+          <input type="text" inputmode="decimal" id="Total_Bilirubin" name="Total_Bilirubin">
+        </div>
+        <div class="field">
+          <label for="Direct_Bilirubin">Conjugated Bilirubin (in mg/dL)</label>
+          <input type="text" inputmode="decimal" id="Direct_Bilirubin" name="Direct_Bilirubin">
+        </div>
+        <div class="field">
+          <label for="Alkaline_Phosphotase">Alkaline Phosphatase (in IU/L)</label>
+          <input type="text" inputmode="decimal" id="Alkaline_Phosphotase" name="Alkaline_Phosphotase">
+        </div>
+        <div class="field">
+          <label for="Alamine_Aminotransferase">Alamine Aminotransferase (in IU/L)</label>
+          <input type="text" inputmode="decimal" id="Alamine_Aminotransferase" name="Alamine_Aminotransferase">
+        </div>
+        <div class="field">
+          <label for="Aspartate_Aminotransferase">Aspartate Aminotransferase (in IU/L)</label>
+          <input type="text" inputmode="decimal" id="Aspartate_Aminotransferase" name="Aspartate_Aminotransferase">
+        </div>
+        <div class="field">
+          <label for="Total_Protiens">Total Proteins (in g/dL)</label>
+          <input type="text" inputmode="decimal" id="Total_Protiens" name="Total_Protiens">
+        </div>
+        <div class="field">
+          <label for="Albumin">Albumin (in g/dL)</label>
+          <input type="text" inputmode="decimal" id="Albumin" name="Albumin">
+        </div>
+        <div class="field">
+          <label for="Albumin_and_Globulin_Ratio">Albumin and Globulin Ratio</label>
+          <input type="text" inputmode="decimal" id="Albumin_and_Globulin_Ratio" name="Albumin_and_Globulin_Ratio">
+        </div>
+        </div>
+      </fieldset>
+      <button type="submit" class="btn btn-block">Predict</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

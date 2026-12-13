@@ -1,0 +1,29 @@
+{% extends 'main.html' %}
+{% block content %}
+<div class="narrow">
+  {% if message %}
+  <div class="alert">{{ message }}</div>
+  {% endif %}
+  <header class="page-head">
+    <h1>Malaria Predictor</h1>
+    <p>Please upload the cell image</p>
+  </header>
+  <div class="card">
+    <form action="{{ url_for('malariapredictPage') }}" method="POST" enctype="multipart/form-data">
+      <div class="upload">
+        <input type="file" name="image" accept="image/*" aria-label="Please upload the cell image" onchange="showPreview(this)">
+        <img class="preview" id="preview" alt="Selected image" hidden>
+      </div>
+      <button type="submit" class="btn btn-block">Predict</button>
+    </form>
+  </div>
+</div>
+<script>
+  function showPreview(input) {
+    const preview = document.getElementById('preview');
+    if (!input.files || !input.files[0]) { preview.hidden = true; return; }
+    preview.src = URL.createObjectURL(input.files[0]);
+    preview.hidden = false;
+  }
+</script>
+{% endblock %}

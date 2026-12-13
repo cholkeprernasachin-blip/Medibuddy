@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="og:title" content="Medibuddy: Smart Disease Predictor">
+  <meta name="author" content="KANCHI TANK">
+  <meta name="og:image" content="static/favicon.ico">
+  <title>Medibuddy</title>
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">⚕</span> Medibuddy</a>
+      <button class="menu-btn" type="button" aria-label="Toggle navigation"
+              onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+      <div class="nav-links" id="links">
+        <a href="{{ url_for('home') }}" class="{{ 'active' if request.endpoint == 'home' }}">Home</a>
+        <a href="{{ url_for('diabetesPage') }}" class="{{ 'active' if request.endpoint == 'diabetesPage' }}">Diabetes</a>
+        <a href="{{ url_for('cancerPage') }}" class="{{ 'active' if request.endpoint == 'cancerPage' }}">Breast Cancer</a>
+        <a href="{{ url_for('heartPage') }}" class="{{ 'active' if request.endpoint == 'heartPage' }}">Heart</a>
+        <a href="{{ url_for('kidneyPage') }}" class="{{ 'active' if request.endpoint == 'kidneyPage' }}">Kidney</a>
+        <a href="{{ url_for('liverPage') }}" class="{{ 'active' if request.endpoint == 'liverPage' }}">Liver</a>
+        <a href="{{ url_for('malariaPage') }}" class="{{ 'active' if request.endpoint == 'malariaPage' }}">Malaria</a>
+        <a href="{{ url_for('pneumoniaPage') }}" class="{{ 'active' if request.endpoint == 'pneumoniaPage' }}">Pneumonia</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="wrap">
+    {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer>
+    <p>Educational demonstration only. These results are not a medical diagnosis.</p>
+    <p>Made with <span class="heart">&hearts;</span> by Kanchi, Trupti, and Saloni</p>
+  </footer>
+</body>
+</html>
